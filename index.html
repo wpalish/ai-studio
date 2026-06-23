@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Alisher Nursain — AI Automation & Backend Development</title>
+<meta name="description" content="I build AI assistants, document chatbots, Telegram bots and FastAPI backends for businesses — shipped in days." />
+<style>
+:root{
+  --bg:#0a0b12; --surface:#12131d; --surface-2:#171927; --line:rgba(255,255,255,.08);
+  --text:#eef0f6; --muted:#9aa0b4; --faint:#6b7186;
+  --accent:#7c5cff; --accent-2:#22d3ee; --accent-soft:rgba(124,92,255,.14);
+  --grad:linear-gradient(120deg,#7c5cff,#22d3ee);
+  --r:16px; --maxw:1120px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(700px 400px at 80% -5%,rgba(124,92,255,.18),transparent 60%),
+    radial-gradient(600px 380px at 5% 10%,rgba(34,211,238,.10),transparent 55%);
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+section{padding:clamp(64px,9vw,128px) 0}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:rgba(10,11,18,.65);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+.brand .dot{width:11px;height:11px;border-radius:50%;background:var(--grad);box-shadow:0 0 16px var(--accent)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--muted);font-size:14.5px;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;
+  padding:11px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s}
+.btn-primary{background:var(--grad);color:#0a0b12}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px var(--accent)}
+.btn-ghost{border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--accent);background:var(--accent-soft)}
+@media(max-width:720px){.nav-links a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding-top:clamp(60px,11vw,120px)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);
+  border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.tag b{color:var(--accent-2);font-weight:600}
+h1{font-size:clamp(2.5rem,2rem+4vw,4.6rem);line-height:1.02;letter-spacing:-.035em;font-weight:800;max-width:14ch}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:clamp(1.05rem,1rem+.4vw,1.3rem);max-width:54ch;margin:26px 0 36px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-cta .note{color:var(--faint);font-size:13.5px}
+.stats{display:flex;gap:40px;margin-top:64px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:34px}
+.stat .n{font-size:1.9rem;font-weight:800;letter-spacing:-.03em}
+.stat .l{color:var(--muted);font-size:13.5px}
+
+/* section heads */
+.eyebrow{color:var(--accent-2);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(1.9rem,1.5rem+1.6vw,2.9rem);letter-spacing:-.03em;font-weight:800;margin:12px 0 14px;line-height:1.08}
+.sub{color:var(--muted);max-width:56ch;font-size:1.05rem}
+
+/* services */
+.grid{display:grid;gap:18px;margin-top:48px}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:860px){.cols-2,.cols-3{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--surface),var(--surface-2));border:1px solid var(--line);
+  border-radius:var(--r);padding:28px;transition:transform .3s var(--ease),border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.5)}
+.card .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;
+  background:var(--accent-soft);border:1px solid var(--line);margin-bottom:18px}
+.card h3{font-size:1.2rem;letter-spacing:-.01em;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.97rem}
+.card .price{margin-top:16px;font-size:.9rem;color:var(--accent-2);font-weight:600}
+
+/* work / proof */
+.work{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px;
+  display:flex;justify-content:space-between;gap:24px;align-items:flex-start;transition:border-color .3s}
+.work:hover{border-color:rgba(34,211,238,.45)}
+.work .meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:var(--accent-2)}
+.work h3{font-size:1.25rem;margin:6px 0 8px}
+.work p{color:var(--muted);font-size:.97rem;max-width:62ch}
+.work .link{white-space:nowrap;color:var(--muted);font-size:13.5px;border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:.2s}
+.work .link:hover{color:var(--text);border-color:var(--accent)}
+@media(max-width:680px){.work{flex-direction:column}}
+
+/* process */
+.steps{counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(3,1fr);margin-top:48px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.step::before{counter-increment:s;content:"0" counter(s);font-weight:800;font-size:1.1rem;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{margin:10px 0 6px;font-size:1.15rem}
+.step p{color:var(--muted);font-size:.96rem}
+
+/* pricing */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+@media(max-width:860px){.tiers{grid-template-columns:1fr}}
+.tier{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--surface);display:flex;flex-direction:column}
+.tier.feat{border-color:var(--accent);background:linear-gradient(180deg,rgba(124,92,255,.10),var(--surface));position:relative}
+.tier.feat .badge{position:absolute;top:-12px;left:30px;background:var(--grad);color:#0a0b12;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+.tier h3{font-size:1.15rem}
+.tier .amt{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin:10px 0 4px}
+.tier .amt small{font-size:.95rem;color:var(--muted);font-weight:500}
+.tier ul{list-style:none;margin:18px 0 24px;display:grid;gap:10px}
+.tier li{color:var(--muted);font-size:.95rem;display:flex;gap:10px}
+.tier li::before{content:"→";color:var(--accent-2)}
+.tier .btn{margin-top:auto;justify-content:center}
+
+/* contact */
+.cta{text-align:center;background:linear-gradient(180deg,var(--surface-2),var(--surface));
+  border:1px solid var(--line);border-radius:24px;padding:clamp(40px,7vw,72px) 24px}
+.cta h2{margin-bottom:10px}
+.contacts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.contacts a{border:1px solid var(--line);padding:12px 20px;border-radius:999px;color:var(--text);font-weight:600;font-size:14.5px;transition:.25s var(--ease)}
+.contacts a:hover{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-2px)}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--faint);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span>Alisher Nursain</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact" class="btn btn-primary">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag reveal">⚡ Available for freelance &amp; contract — <b>responds within a day</b></span>
+      <h1 class="reveal">AI assistants &amp; automation that <span class="g">pay for themselves</span>.</h1>
+      <p class="lead reveal">I build document chatbots, Telegram bots, and FastAPI backends for businesses —
+        real, tested systems shipped in <strong>days, not months</strong>. Based in Astana, working worldwide.</p>
+      <div class="hero-cta reveal">
+        <a href="#contact" class="btn btn-primary">Book a free 20-min call →</a>
+        <a href="#work" class="btn btn-ghost">See real projects</a>
+        <span class="note">No retainer to start. Pay per project.</span>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><div class="n">3 days</div><div class="l">typical first delivery</div></div>
+        <div class="stat"><div class="n">FastAPI · React</div><div class="l">core stack</div></div>
+        <div class="stat"><div class="n">RAG · Agents</div><div class="l">AI specialisation</div></div>
+        <div class="stat"><div class="n">Open-source</div><div class="l">code you can audit</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <span class="eyebrow reveal">What I build</span>
+      <h2 class="reveal">Done-for-you AI &amp; backend</h2>
+      <p class="sub reveal">Pick what moves your business. Everything ships with clean code, tests, and a handover.</p>
+      <div class="grid cols-2">
+        <article class="card reveal">
+          <div class="ico">💬</div>
+          <h3>Chatbot over your documents</h3>
+          <p>A private assistant that answers from your manuals, policies, or product docs — with citations, so it never makes things up. Powered by Retrieval-Augmented Generation.</p>
+          <div class="price">from $400</div>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🤖</div>
+          <h3>Telegram &amp; WhatsApp bots</h3>
+          <p>Lead capture, support, bookings, reminders, AI replies with memory. Connected to your sheets, CRM, or database.</p>
+          <div class="price">from $300</div>
+        </article>
+        <article class="card reveal">
+          <div class="ico">⚙️</div>
+          <h3>Workflow automation</h3>
+          <p>Stop doing it by hand: data scraping, report generation, integrations between the tools you already use, scheduled jobs.</p>
+          <div class="price">from $350</div>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🚀</div>
+          <h3>Custom FastAPI backend</h3>
+          <p>APIs, auth, dashboards, multi-agent pipelines. Production-shaped architecture you can hand to any team later.</p>
+          <div class="price">from $600</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <span class="eyebrow reveal">Proof, not promises</span>
+      <h2 class="reveal">Real, open-source systems</h2>
+      <p class="sub reveal">Every line is on GitHub — you can read it, run it, and see the tests pass.</p>
+      <div class="grid" style="margin-top:48px">
+        <a class="work reveal" href="https://github.com/wpalish/rag-service" target="_blank" rel="noopener">
+          <div>
+            <div class="meta">Python · FastAPI · 8 tests passing</div>
+            <h3>rag-service — document chatbot engine</h3>
+            <p>Ingests documents, retrieves the most relevant passages, and answers grounded questions with citations and a hallucination guard. This is the engine behind the "chatbot over your docs" service.</p>
+          </div>
+          <span class="link">View on GitHub ↗</span>
+        </a>
+        <a class="work reveal" href="https://github.com/wpalish/agent-flow" target="_blank" rel="noopener">
+          <div>
+            <div class="meta">Python · FastAPI · async</div>
+            <h3>agent-flow — multi-agent automation</h3>
+            <p>A planner breaks a goal into tasks, worker agents run in parallel, and a synthesizer merges the results — the pattern behind complex AI automations and research assistants.</p>
+          </div>
+          <span class="link">View on GitHub ↗</span>
+        </a>
+        <a class="work reveal" href="https://github.com/wpalish" target="_blank" rel="noopener">
+          <div>
+            <div class="meta">TypeScript · Next.js · React</div>
+            <h3>Telegram AI bot, React AI hooks &amp; more</h3>
+            <p>A Claude-powered Telegram assistant, a React hooks library for AI interfaces, and 25+ other repositories across web and AI.</p>
+          </div>
+          <span class="link">Full portfolio ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <span class="eyebrow reveal">How it works</span>
+      <h2 class="reveal">From idea to live in three steps</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Discover</h3><p>A short call to understand the problem and define a tight, useful first version. You get a fixed quote — no surprises.</p></div>
+        <div class="step reveal"><h3>Build</h3><p>I ship a working version fast, share progress, and iterate on your feedback. Clean, tested code from day one.</p></div>
+        <div class="step reveal"><h3>Deploy &amp; hand over</h3><p>Deployed, documented, and explained. You own everything — code, accounts, and a simple guide to run it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <span class="eyebrow reveal">Simple pricing</span>
+      <h2 class="reveal">Pay per project. No lock-in.</h2>
+      <p class="sub reveal">Final quote after a free call. These are typical starting ranges.</p>
+      <div class="tiers">
+        <div class="tier reveal">
+          <h3>Starter</h3>
+          <div class="amt">$300–500</div>
+          <p style="color:var(--muted);font-size:.95rem">A focused bot or automation.</p>
+          <ul><li>1 bot / automation</li><li>Connected to 1 data source</li><li>Deploy + short guide</li><li>1 round of revisions</li></ul>
+          <a href="#contact" class="btn btn-ghost">Choose Starter</a>
+        </div>
+        <div class="tier feat reveal">
+          <span class="badge">Most popular</span>
+          <h3>Pro</h3>
+          <div class="amt">$700–1,200</div>
+          <p style="color:var(--muted);font-size:.95rem">Doc chatbot or custom backend.</p>
+          <ul><li>RAG chatbot or FastAPI service</li><li>Multiple integrations</li><li>Tests + documentation</li><li>2 weeks of support</li></ul>
+          <a href="#contact" class="btn btn-primary">Choose Pro</a>
+        </div>
+        <div class="tier reveal">
+          <h3>Custom</h3>
+          <div class="amt">Let's talk</div>
+          <p style="color:var(--muted);font-size:.95rem">Bigger build or ongoing work.</p>
+          <ul><li>Multi-agent systems</li><li>Full product MVP</li><li>Monthly retainer option</li><li>Priority delivery</li></ul>
+          <a href="#contact" class="btn btn-ghost">Discuss a build</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta reveal">
+        <span class="eyebrow">Let's build</span>
+        <h2>Tell me what you want to automate.</h2>
+        <p class="sub" style="margin:0 auto">Free 20-minute call. I'll tell you honestly if AI is the right fit — and quote a fixed price if it is.</p>
+        <div class="contacts">
+          <a href="mailto:alisher.nursain@gmail.com">✉️ alisher.nursain@gmail.com</a>
+          <a href="https://github.com/wpalish" target="_blank" rel="noopener">⌘ github.com/wpalish</a>
+          <a href="tel:+77014664316">📞 +7 701 466 4316</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Alisher Nursain — AI Automation &amp; Backend Development · Astana, KZ</span>
+    <span>Built &amp; deployed by me. Code on GitHub.</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*60)+'ms';io.observe(el)});
+</script>
+</body>
+</html>
